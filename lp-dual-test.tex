@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amssymb}
+
+% Commands
+\newcommand{\ds}{\displaystyle}
+\newcommand{\reals}{\mathbf{R}}
+\newcommand{\SL}[1]{\textcolor{blue}{[SL: #1]}}
+\newcommand{\BL}[1]{\textcolor{red}{[BL: #1]}}
+\newcommand{\auction}{\mathcal{A}}
+\newcommand{\Nj}{N^{-j}}
+\newcommand{\Aj}{A^{-j}}
+\newcommand{\allocs}{\mathcal{F}}
+\newcommand{\vy}{\mathbf{y}}
+\newcommand{\vp}{\mathbf{p}}
+\newcommand{\vk}{\mathbf{k}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vd}{\mathbf{d}}
+\newcommand{\vD}{\mathbf{D}}
+\newcommand{\valpha}{\bm{\alpha}}
+\newcommand{\mX}{\mathcal{X}}
+\newcommand{\Primal}{\mbox{P}}
+\newcommand{\Dual}{\mbox{D}}
+\newcommand{\UCEPrimal}{\tilde{\Primal}}
+\newcommand{\UCEDual}{\tilde{\Dual}}
+\newcommand{\ind}[1]{\mathbf{I}\llbracket #1 \rrbracket}
+\newcommand{\mK}{\mathcal{K}}
+\newcommand{\vcg}{g}
+\newcommand{\mindemand}{\underline{\kappa}}
+\newcommand{\maxdemand}{\overline{\kappa}}
+\newcommand{\capacity}{\gamma}
+%\newcommand{\bindingecon}{E_i(\vk; \vp, \boldsymbol{\alpha})}
+\newcommand{\bindingecon}{E_i(\vk)}
+
+\newcommand{\justifylim}[1]{\hspace{-1.1em}\mathrlap{#1}}
+
+\begin{document}
+
+\title{Test LP}
+\maketitle
+
+
+\begin{align}
+    \max_{z \geq 0, \beta \geq 0, s \geq 0, t \geq 0} & \qquad - \sum_{\justifylim{j \in N_0}} \;\; \left[ s^{-j} + \sum_{\justifylim{i \in \Nj}} (s_i^{-j} + t_i^{-j}) \right] - \sum_{\justifylim{i \in N}} \;\; \sum_{\justifylim{\vk \in \mK_i}} s_i(\vk) \qquad \nonumber \\
+    [\lambda_i^{-j}] & \qquad \ds \sum_{\justifylim{\vk \in D_i(\rho_i)}} z_i^{-j}(\vk) + s_i^{-j} = 1 \qquad \forall j \in N_0, \forall i \in \Nj \nonumber \\
+    [\nu_i^{-j}] & \qquad \ds \sum_{\justifylim{\vk: j \in \bindingecon}} \beta_i^{-j}(\vk) + t_i^{-j} = 1 \qquad \forall j \in N_0, \forall i \in \Nj \nonumber \\
+    [q^{-j}] & \qquad \ds \sum_{\justifylim{i \in \Nj}} \quad \sum_{\justifylim{\vk : j \in \bindingecon}} |\vk| \, \beta_i(\vk) + s^{-j} = K \qquad \forall j \in N_0 \nonumber \\
+    [r_i(\vk)] & \qquad \ds \sum_{\justifylim{j \in N_0^{-i} \;:\; \vk \in D_i(\rho_i)}} z_i^{-j}(\vk) + s_i(\vk) = \sum_{\justifylim{j \in N_0^{-i} \;:\; j \in \bindingecon }} \beta_i^{-j}(\vk) \qquad \forall i \in N, \forall \vk \in \mK_i \nonumber
+\end{align}
+%
+
+\bigskip
+\noindent\textbf{Dual Derivation:}
+
+\medskip
+\noindent\textit{Step 1: Convert to minimization.}
+%
+\begin{align}
+    \min_{z \geq 0, \beta \geq 0, s \geq 0, t \geq 0} & \qquad \sum_{\justifylim{j \in N_0}} \;\; \left[ s^{-j} + \sum_{\justifylim{i \in \Nj}} (s_i^{-j} + t_i^{-j}) \right] + \sum_{\justifylim{i \in N}} \;\; \sum_{\justifylim{\vk \in \mK_i}} s_i(\vk) \nonumber
+\end{align}
+
+\medskip
+\noindent\textit{Step 2: Form the Lagrangian.} Dual variables $\lambda_i^{-j}$, $\nu_i^{-j}$, $q^{-j}$, $r_i(\vk)$ are unrestricted (equality constraints).
+%
+\begin{align}
+    L = \; & \sum_{j \in N_0} \left[ s^{-j} + \sum_{i \in \Nj} (s_i^{-j} + t_i^{-j}) \right] + \sum_{i \in N} \sum_{\vk \in \mK_i} s_i(\vk) \nonumber \\
+    & + \sum_{j \in N_0} \sum_{i \in \Nj} \lambda_i^{-j} \left( \sum_{\vk \in D_i(\rho_i)} z_i^{-j}(\vk) + s_i^{-j} - 1 \right) \nonumber \\
+    & + \sum_{j \in N_0} \sum_{i \in \Nj} \nu_i^{-j} \left( \sum_{\vk: j \in \bindingecon} \beta_i^{-j}(\vk) + t_i^{-j} - 1 \right) \nonumber \\
+    & + \sum_{j \in N_0} q^{-j} \left( \sum_{i \in \Nj} \sum_{\vk : j \in \bindingecon} |\vk| \, \beta_i(\vk) + s^{-j} - K \right) \nonumber \\
+    & + \sum_{i \in N} \sum_{\vk \in \mK_i} r_i(\vk) \left( \sum_{j \in N_0^{-i} : \vk \in D_i(\rho_i)} z_i^{-j}(\vk) + s_i(\vk) - \sum_{j \in N_0^{-i} : j \in \bindingecon} \beta_i^{-j}(\vk) \right) \nonumber
+\end{align}
+
+\medskip
+\noindent\textit{Step 3: Regroup by primal variables.}
+%
+\begin{align}
+    L = \; & \underbrace{- \sum_{j \in N_0} \sum_{i \in \Nj} \lambda_i^{-j} - \sum_{j \in N_0} \sum_{i \in \Nj} \nu_i^{-j} - \sum_{j \in N_0} K \, q^{-j}}_{\text{constant (dual objective)}} \nonumber \\[1ex]
+    & + \sum_{j \in N_0} \sum_{i \in \Nj} \sum_{\vk \in D_i(\rho_i)} z_i^{-j}(\vk) \underbrace{\left( \lambda_i^{-j} + r_i(\vk) \right)}_{\text{coeff of } z_i^{-j}(\vk)} \nonumber \\[1ex]
+    & + \sum_{j \in N_0} \sum_{i \in \Nj} \sum_{\vk: j \in \bindingecon} \beta_i^{-j}(\vk) \underbrace{\left( \nu_i^{-j} + |\vk| \, q^{-j} - r_i(\vk) \right)}_{\text{coeff of } \beta_i^{-j}(\vk)} \nonumber \\[1ex]
+    & + \sum_{j \in N_0} s^{-j} \underbrace{(1 + q^{-j})}_{\text{coeff of } s^{-j}} + \sum_{j \in N_0} \sum_{i \in \Nj} s_i^{-j} \underbrace{(1 + \lambda_i^{-j})}_{\text{coeff of } s_i^{-j}} \nonumber \\[1ex]
+    & + \sum_{j \in N_0} \sum_{i \in \Nj} t_i^{-j} \underbrace{(1 + \nu_i^{-j})}_{\text{coeff of } t_i^{-j}} + \sum_{i \in N} \sum_{\vk \in \mK_i} s_i(\vk) \underbrace{(1 + r_i(\vk))}_{\text{coeff of } s_i(\vk)} \nonumber
+\end{align}
+
+\medskip
+\noindent\textit{Step 4: Form dual constraints.} Since primal variables are $\geq 0$ and we minimize, each coefficient must be $\geq 0$.
+
+\medskip
+\noindent\textit{Step 5: Convert back to maximization} (negate objective).
+
+\bigskip
+\noindent\textbf{Dual LP:}
+%
+\begin{align}
+    \max_{\lambda, \nu, q, r} & \qquad \sum_{\justifylim{j \in N_0}} \; \left[ K \, q^{-j} + \sum_{\justifylim{i \in \Nj}} (\lambda_i^{-j} + \nu_i^{-j}) \right] \qquad \nonumber \\
+    [z_i^{-j}(\vk)] & \qquad \lambda_i^{-j} + r_i(\vk) \geq 0 \qquad \forall j \in N_0, \forall i \in \Nj, \forall \vk \in D_i(\rho_i) \nonumber \\
+    [\beta_i^{-j}(\vk)] & \qquad \nu_i^{-j} + |\vk| \, q^{-j} - r_i(\vk) \geq 0 \qquad \forall j \in N_0, \forall i \in \Nj, \forall \vk : j \in \bindingecon \nonumber \\
+    [s^{-j}] & \qquad q^{-j} \geq -1 \qquad \forall j \in N_0 \nonumber \\
+    [s_i^{-j}] & \qquad \lambda_i^{-j} \geq -1 \qquad \forall j \in N_0, \forall i \in \Nj \nonumber \\
+    [t_i^{-j}] & \qquad \nu_i^{-j} \geq -1 \qquad \forall j \in N_0, \forall i \in \Nj \nonumber \\
+    [s_i(\vk)] & \qquad r_i(\vk) \geq -1 \qquad \forall i \in N, \forall \vk \in \mK_i \nonumber
+\end{align}
+%
+
+
+\end{document}
